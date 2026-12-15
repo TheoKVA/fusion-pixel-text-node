@@ -16,7 +16,11 @@
             box-sizing: border-box;
             margin: 0px;
         }
-    
+
+        /* ===================== */
+        /* UTILITIES             */
+        /* ===================== */
+
         /* GUIDE TO FLEX : https://css-tricks.com/snippets/css/a-guide-to-flexbox/ */
         .flex-row {
             display: flex;
@@ -53,12 +57,16 @@
         .hidden {
             display: none !important;
         }
-        .temp {
-            border: 1px solid green
-        }
         .no-select {
             user-select: none;
         }
+        .mono {
+            font-family: var(--mono);
+        }
+
+        /* ===================== */
+        /* VARIABLES / BASE      */
+        /* ===================== */
 
         :root {
             --bg: #28282E;      /* MAIN background */
@@ -67,6 +75,7 @@
             --text-muted: #B8BAC3; /* muted text color */
             --border: black;
             --highlight: #E64B3D;
+            --success: #2ea043;
             --sans: "Inter", "Segoe UI", system-ui, sans-serif;
             --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
             color-scheme: dark;
@@ -92,7 +101,6 @@
             width: 100%;
         }
 
-
         hr {
             border: none;
             border-top: 1px solid var(--border)
@@ -106,11 +114,166 @@
             text-transform: uppercase;
         }
 
+        /* ===================== */
+        /* COMPONENTS            */
+        /* ===================== */
 
+        /* ROW : a label on the left, a control on the right */
+        .row {
+            display: grid;
+            grid-template-columns: 89px 1fr;
+            align-items: center;
+            gap: 8px;
+        }
+        .row-copy {  /* ROW with a Copy button at the end */
+            grid-template-columns: 89px 1fr auto;
+        }
+        .row-label {
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        /* FIELD : dark box used by the dropdowns, the inputs and the output expressions */
+        .field {
+            height: 25px;
+            padding: 0 8px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 12px;
+            min-width: 0;
+        }
+        .field:focus-within {
+            border-color: var(--text-muted);
+        }
+        select.field {
+            appearance: none;
+            padding-right: 24px;
+            cursor: pointer;
+            outline: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5' fill='none'%3E%3Cpath d='M1 1l3 3 3-3' stroke='%23B8BAC3' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 9px center;
+        }
+        .field input {
+            flex: 1;
+            min-width: 0;
+            background: none;
+            border: none;
+            outline: none;
+            color: inherit;
+            font-family: var(--mono);
+            font-size: 12px;
+            -moz-appearance: textfield;
+        }
+        .field input::-webkit-outer-spin-button,
+        .field input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+        }
+        .field .unit {
+            color: var(--text-muted);
+            font-family: var(--mono);
+        }
+        .output-value {  /* FIELD that shows an expression */
+            font-family: var(--mono);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+
+        /* BUTTON */
+        .btn {
+            height: 25px;
+            padding: 0 12px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background-color: #000;
+        }
+
+        /* TAB : icon on top, label below */
+        .tab {
+            width: 110px;
+            padding: 8px 0 6px;
+            gap: 4px;
+            background: none;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-muted);
+            font-family: var(--sans);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .tab:hover {
+            color: var(--text);
+        }
+        .tab.active {
+            color: var(--text);
+            font-weight: 600;
+            border-bottom-color: var(--highlight);
+        }
+
+        /* HINT BOX : "Where to paste in Fusion" */
+        .hint {
+            padding: 8px 12px;
+            background-color: rgba(230, 75, 61, 0.12);
+            border: 1px solid rgba(230, 75, 61, 0.35);
+            border-radius: 3px;
+        }
+        .hint-title {
+            color: var(--text);
+            font-weight: 600;
+        }
+        .hint-text {
+            color: var(--text-muted);
+        }
+
+        /* NODE PICTURE : the image is set in the IMAGES block, at the very end of the <head> */
+        .node-image {
+            position: relative;
+            width: 164px;
+            height: 39px;
+            background-image: var(--node-img);
+            background-size: 100% 100%;
+        }
+        .node-image span {
+            position: absolute;
+            left: 23px;
+            top: 16px;
+            transform: translateY(-50%);
+            font-size: 15px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .row-copy .btn { width: 53px; padding: 0; }
+
+        .field.copied,
+        .btn.copied {
+            border-color: var(--success);
+            box-shadow: 0 0 0 1px var(--success);
+        }
+
+    </style>
+
+    <!-- IMAGES : long line, nothing to read here -->
+    <style>
+        :root { --node-img: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAABOCAYAAABCOo+aAAAACXBIWXMAABYlAAAWJQFJUiTwAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAOdEVYdFNvZnR3YXJlAEZpZ21hnrGWYwAACbNJREFUeAHtncuPFEUcx3+9OxtRIG4EeUnCAFE4aNi9mzB44gYeOTH4B5hw4rjCzZPiHVkuetEARzWRIfHgSdbEGDcRaUgID0ExomAC21ZN98729PS7693fT1IzO0Uz3f2rX33rV4+u8SiGx1IwfCGayCcl9Fg6Er57XXbWWRJM1j3KRsMprcUdWym6E1sMVnydj1haitJllgak8ORZ/0sJBZfXZ2mBpS6BGLI9H7INjMZn6TRLi6QJZQKZQZeliyzNxTNRbQGQjMRKJuGrfZYORe9KmSJ9HGfpGiXEkQNxtBHdba3leKMXNUisZBK+ukuhVhwlxejyan6jF5OZnc4Mbd2+g16efYU2bNhIL6x7sfibeGmgbgJgKOUr6D+P/6anT5/Qwwf36d7d21lK22fpAilCh7R0KWwNxiZgNr26hd7Y/xYTyQ7JRommQrgbAOO1HS6Ut/zrdO/O7eQ/8YmceVLU3dbhhTcoMRmz9/X9tGPnLgIAFNOm5uOW/yvdvHE9mc1nuedJAdOkln6URuzq7qWdu/YQKEmbgysElkNWTdAGc/DhtpmZGfrzjwfx7G0s3aRQKCtTxWaq7TsWPW7d/hrrVr9JIAGEwFlQtPX4+adr9PD3+/Esn6XdJBmVs9g9SnStefQIUkANqo4lSx8qFy2WdAwJ5ydm4lldCjVFKioFcmyKnkePpWapwQjUlRxMbVSaFhoayyF88pavcEkgfdmPSoE8EP+wafMWchoJauapOQ1oTKxUrBe4oGK+PPh4ZIKDJBlhAlnCD8YWhK9zPXpUVDGc7bKpvM4g4+/auBT2eZXyZRbb+g0bk1ldkkwkkM0LtIRhxtY9ptysmLOAfHKK2ijrqtQYL+NvGzCsSsg0X0pQJXwzmySRQNoiPBiQkQmsawHJqmpRodkY3uh8FhsAUBWLW7GiMXQTBVSZQLYhOsEAgE5gfRuRPrrR8EuVCWQb3FdbIxAUZrQADB6CFBqaGV1sF/AKM4BhBE3LCPqqhOoCiboHUkB9rUbjaiSsHhpacoZcVnWBVHrhqHa2UFRfUZKmYmjE03BHCVF3ZXgXG+EqxwVxQUmKAk1NSMyjUkwiykqtHYO0yc2cEpdg9AJqUewNWq2r7ORqTsQF8gYl9mhsA4hoNJH52ysGiabl+q3VuuorViAzcYHssnSeBAolxAdUR6DXYAedMXTtQelCPyHexe7SmlD2qAG2GQYdPllosqzDLXRQIXeVKuYQWWIuFEPaGGSXpStR6lILqFeQgaBjXAZ9CdF4qS4lzs4osXEyfkJw+NPfPQqjyUWWTpOGH+02G0/QMVXQ1VkCxoDiH2N5eZlEsm/fvrHPKRHkUBzjGX0KhZJ3v7sENILaAczFmP5SkwtJVLEJgfTmDlIGfTJSKO3pxmKsE7iMMc13kwtJVNLJCPKjb8ljibZ1KYM+heOTC9RUKI3fvVmspCH+A8Au0heKz/XI+/w38k59miWUPPMDCoWyT3UxXjE0XiDCTem02cRwr3LkP0lzuF9GKIWuoUTRRSDcjJDnD202MdyrHOUeNYwJpSddKFF0IA6ieKCPcYEs8kUmlMMxyuMLZSLKHgFgMw601dD4ZowLZBlrcmHsLwwncrzDx7OOYge1a7E5ACYiYyVum6i/mw8XylPnw653tlD2aG1pEIhAqw7sYNJT2zYA1ny7s3JC2Scwwnwng4Rn0irTmOSpegwvbj/IuFDO9QoP/+/pEwIGIPnZXudo3UYYpqDH8OI3zL3rlzL0dGem4AhEMUqAFlbCZa/MdwW1d26KnTskCi6MH75HtDQodXinU3Rq1FzzwGYZ7b17tXduip2bR5BDYTxBwbE9GeI4vNUBAQdAo9VuysV1LkXZ9SPIx48o+PIs0Rdnh39nMGDmOh2+S7SbxYGNzt2eIXegGuU8prxfGeSFGZcyEsiJTc6yKC2MtCqM8rG4psu79HznE3teyC2oQ12fKa1W2SRdNuNSOvHjcyknjD5LJwhdaomUFSOVggVxBAkEt5nDrwvinxpS8trKdbG/WqRg8cxwvDHjbH7UlV4kIBm7xQixZksQXMiZP4YpmXyBXLo6nIDJFkbioSQLKYOPo78ByAXiCFaR0ViK/s50gWSz0cGFM3lLdiJhpFYII6IelzG0dFvgdCJuL/kbMqKZEMjg5DvShFHA0KoWII4uY2jpwukE0FxxJiPIbHFcpMJfN8y/oPY8G4OYc5W4JWzoUrlGu+3TXHHKTNIMKJyZ9osPxeOBIR5qbkSJlRTCvh9M0sg+8OHcJ2kGLB2Kkk+gGgatf5X5ZU40idbehOQLF7xMp+kRGXgyU1oEOSCVi7zzQAvWGKHm80pl2Ye1N2HPhXsCjtBBXCB9ylnkrWWCBeIIRONco4soQia8i+1TKIy7KSdqxOgiqItRvqNUS1TcOcRRJjyCnCcs8gYJRMYl2CIM2AqPIEuIozf2BkxE7FZUKGoTQL9NNyX3gwzG3oCJiNiKyvECtu72LGqmLHadPCvX3jDXnQgDqr8Gnm0DNbHYtnkKUFsg3ZEV1BqrQftmAO4Wgvgf7bII1K2mGGBBm9s3ZxzQlSBj8j5aLZCIHZsCCzZC45KjoPyhLWLyxlUWEQI2oI6sJxu0PPEAJCJVw6a0nBUYihmlLuQqgor5osEuak6ACFIEiEoA0IWeCFLC6R14WifDGBBHAHQgXVOK94MUUfnDCMtnr3OjE7/PsufJMgLsDQCAKhJ1LbhG9OyTsSOWSDLNZrHLCkUoslfjWSu/kJ1AHEHr0OT0idOu/DBxxI8kmWYCWS26vBT/sPIde/mXQJtweijC5ZbTgIJ7EGnGOJdIMirXQQ4ovjM5E8dn50g8GA80l7oaYkWZwvFk8vzyRJZPCjb1nia1/MXS0dGnOyytZyq9l8QheJt49KgjdBpDdyHAETJQY5QVJo4rX09knyQFY5A6ip0Nta5N1nCmmGROH0k/GL4JQHtZ+YZFj59NZPsUbvAtHR3a06VQJGfjmVNvRyK5mUBdNLcmsk+PxrJFsCG45+dSJ2b40h6+/sUnCSSXNKvuYnP4Dd6jeFebEdwKWwt6yC6SX+UMe3+JLMWMWb8m1BEj2Xed9v3SRBNqrJyATcTQMtOBAUvnQk1I4RhL35MidLoAF8jzFI8kRT2RgidbQAq13MIRX3LgNnhgxccdF0khutvILktXoneNNHMf6DGYQIBTwK9G8MmYd0lStzoP3dud+RQOtp4gDTe/RjM3zNo0BtiIoJIToGzW76vR/It9CrVB2phjEabV4x6FXe8DFM50zxIYgmgCtADejfYpfOqOLwIfkGb+B0HTPARLh1RsAAAAAElFTkSuQmCC"); }
     </style>
 </head>
 <body>
-    
+
     <!-- ========== -->
     <!-- 💪 BODY 💪 -->
     <!-- ========== -->
@@ -131,7 +294,7 @@
                 <!-- LOGOS -->
                 <div class="flex-center" style="gap: 8px">
                     <!-- GITHUB -->
-                    <div class="flex-full-center" style="height: 22px; width: 22px; border-radius: 11px; background-color: var(--bg-dark);">
+                    <a href="https://github.com/YOUR-NAME/fusion-pixel-text-node" target="_blank" class="flex-full-center" style="height: 22px; width: 22px; border-radius: 11px; background-color: var(--bg-dark);">
                         <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17" fill="none">
                             <g clip-path="url(#clip0_657_2)">
                                 <path d="M8.5 0.209961C3.80375 0.209961 0 4.01584 0 8.70996C0 12.4663 2.43525 15.6516 5.81187 16.7743C6.23687 16.8544 6.39271 16.5916 6.39271 16.3656C6.39271 16.1637 6.38562 15.629 6.38208 14.9206C4.01767 15.4335 3.519 13.7802 3.519 13.7802C3.13225 12.7992 2.57337 12.5371 2.57337 12.5371C1.80342 12.0101 2.63287 12.0207 2.63287 12.0207C3.48642 12.0802 3.93479 12.8962 3.93479 12.8962C4.69271 14.196 5.9245 13.8206 6.41042 13.6031C6.48692 13.0535 6.70579 12.6788 6.94875 12.4663C5.06104 12.2538 3.077 11.5228 3.077 8.26583C3.077 7.33792 3.40637 6.58 3.95179 5.985C3.85617 5.77038 3.56929 4.90621 4.02617 3.73534C4.02617 3.73534 4.73804 3.50725 6.36367 4.60659C7.04367 4.41746 7.76617 4.32396 8.48867 4.31971C9.21117 4.32396 9.93367 4.41746 10.6137 4.60659C12.2287 3.50725 12.9405 3.73534 12.9405 3.73534C13.3974 4.90621 13.1105 5.77038 13.0255 5.985C13.5674 6.58 13.8968 7.33792 13.8968 8.26583C13.8968 11.5313 11.9099 12.2502 10.0187 12.4592C10.3162 12.7142 10.5924 13.2355 10.5924 14.0317C10.5924 15.1692 10.5818 16.083 10.5818 16.3593C10.5818 16.5824 10.7305 16.848 11.1662 16.763C14.5669 15.6481 17 12.4606 17 8.70996C17 4.01584 13.1941 0.209961 8.5 0.209961Z" fill="white"/>
@@ -142,9 +305,9 @@
                                 </clipPath>
                             </defs>
                         </svg>
-                    </div>
+                    </a>
                     <!-- MEDIUM -->
-                    <div class="flex-full-center" style="height: 22px; width: 22px; border-radius: 11px; background-color: var(--bg-dark);">
+                    <a href="https://medium.com/YOUR-STORY" target="_blank" class="flex-full-center" style="height: 22px; width: 22px; border-radius: 11px; background-color: var(--bg-dark);">
                         <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17" fill="none">
                             <g clip-path="url(#clip0_657_4)">
                                 <path d="M9.59085 8.49978C9.59462 9.77602 9.09173 11.0016 8.19261 11.9073C7.2935 12.8131 6.07167 13.325 4.79544 13.3306C3.51921 13.325 2.29738 12.8131 1.39826 11.9073C0.499147 11.0016 -0.00374505 9.77602 2.10009e-05 8.49978C-0.00374505 7.22354 0.499147 5.99798 1.39826 5.09222C2.29738 4.18647 3.51921 3.67457 4.79544 3.66895C6.07167 3.67457 7.2935 4.18647 8.19261 5.09222C9.09173 5.99798 9.59462 7.22354 9.59085 8.49978ZM14.8467 8.49978C14.8467 11.0073 13.7771 13.0473 12.4525 13.0473C11.1279 13.0473 10.0513 11.0073 10.0513 8.49978C10.0513 5.99228 11.1279 3.95228 12.4525 3.95228C13.7771 3.95228 14.8467 5.99228 14.8467 8.49978ZM17 8.49978C17 10.7452 16.6246 12.5727 16.1571 12.5727C15.6896 12.5727 15.3142 10.7452 15.3142 8.49978C15.3142 6.25436 15.6896 4.42686 16.1571 4.42686C16.6246 4.42686 17 6.25436 17 8.49978Z" fill="white"/>
@@ -155,39 +318,421 @@
                                 </clipPath>
                             </defs>
                         </svg>
-                    </div>
+                    </a>
                 </div>
             </div>
 
             <!-- DIVIDER -->
             <hr>
 
-            <!-- INPUT -->
-            <div class="temp flex-column" style="padding: 12px; gap: 6px">
-                <p style="color: var(--text-muted); padding: 0 10px;">
-                    A typography tool for DaVinci Resolve. Set text size in pixels, then copy expressions for an existing Text node or paste a prebuilt node into Fusion Node Graph.
-                </p>
-                <hr>
-                <div class="flex-full-center">
-                    <p class="text-title">FONT</p>
+            <!-- APP (everything under the header, the overlay covers this part only) -->
+            <div class="flex-fill flex-column" style="position: relative">
+
+                <!-- INPUT -->
+                <div class="flex-column" style="padding: 12px 12px 20px 12px; gap: 8px">
+                    <p style="color: var(--text-muted); padding: 0 10px;">
+                        A typography tool for DaVinci Resolve. Set text size in pixels, then copy expressions for an existing Text node or paste a prebuilt node into Fusion Node Graph.
+                    </p>
+                    <hr>
+
+                    <!-- FONT -->
+                    <div class="flex-column" style="gap: 4px; width: 297px; margin: 0 auto">
+                        <p class="text-title" style="text-align: center">FONT</p>
+                        <div class="row">
+                            <label class="row-label" for="familySelect">Font family</label>
+                            <select class="field" id="familySelect"><option>Inter</option></select>
+                        </div>
+                        <div class="row">
+                            <label class="row-label" for="styleSelect">Font style</label>
+                            <select class="field" id="styleSelect"><option>Regular</option></select>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- TYPOGRAPHY -->
+                    <div class="flex-column" style="gap: 6px; width: 297px; margin: 0 auto">
+                        <p class="text-title" style="text-align: center">TYPOGRAPHY</p>
+                        <div class="row">
+                            <label class="row-label" for="sizeInput">Size</label>
+                            <div class="field flex-center">
+                                <input type="number" id="sizeInput" value="50" min="1" step="1">
+                                <span class="unit">px</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <label class="row-label" for="lineSpacingInput">Line Spacing</label>
+                            <div class="field flex-center">
+                                <input type="number" id="lineSpacingInput" value="45" min="1" step="1">
+                                <span class="unit">px</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <label class="row-label" for="trackingInput">Tracking</label>
+                            <div class="field flex-center">
+                                <input type="number" id="trackingInput" value="0" min="-10" max="10" step="0.1">
+                                <span class="unit">%</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- TABS -->
+                <hr>
+                <div class="flex-full-center" style="gap: 12px; background-color: var(--bg-dark);">
+                    <!-- EXPRESSIONS TAB -->
+                    <button class="tab active flex-column flex-center" id="tabExpressions">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewBox="0 0 20 17" fill="none">
+                            <path d="M6.04421 2.86769L0.75 8.1619L6.04421 13.4561M13.4561 2.86769L18.7503 8.1619L13.4561 13.4561M11.3384 0.75L8.1619 15.5738" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                        </svg>
+                        Expressions
+                    </button>
+                    <!-- FULL NODE TAB -->
+                    <button class="tab flex-column flex-center" id="tabFullNode">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="22" viewBox="0 0 28 22" fill="none" style="margin: -2px 0">
+                            <path d="M9 5H19C20.1046 5 21 5.89543 21 7V15C21 16.1046 20.1046 17 19 17H9C7.89543 17 7 16.1046 7 15V7C7 5.89543 7.89543 5 9 5Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                            <path d="M4 11H7M21 11H24M11 9H17M14 9V14" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+                        </svg>
+                        Full Node
+                    </button>
+                </div>
+                <hr>
+
+                <!-- OUTPUT : EXPRESSIONS -->
+                <div class="flex-column" id="panelExpressions" style="padding: 12px; gap: 6px">
+                    <p class="text-title" style="text-align: center; margin-bottom: 4px">OUTPUT</p>
+
+                    <div class="row row-copy">
+                        <p class="row-label">Size</p>
+                        <div class="field flex-center output-value" id="sizeOutput">Lorem ipsum dolor sit amet.</div>
+                        <button class="btn" id="sizeCopy">Copy</button>
+                    </div>
+                    <div class="row row-copy">
+                        <p class="row-label">Line Spacing</p>
+                        <div class="field flex-center output-value" id="lineSpacingOutput">Lorem ipsum dolor sit amet.</div>
+                        <button class="btn" id="lineSpacingCopy">Copy</button>
+                    </div>
+                    <div class="row row-copy">
+                        <p class="row-label">Tracking</p>
+                        <div class="field flex-center output-value" id="trackingOutput">Lorem ipsum dolor sit amet.</div>
+                        <button class="btn" id="trackingCopy">Copy</button>
+                    </div>
+
+                    <div class="hint" style="margin-top: 8px">
+                        <p class="hint-title">Where to paste in Fusion</p>
+                        <p class="hint-text">In Fusion, set the same font on your Text node, then paste each expression into its matching control.</p>
+                    </div>
+                </div>
+
+                <!-- OUTPUT : FULL NODE -->
+                <div class="flex-column hidden" id="panelFullNode" style="padding: 12px; gap: 6px">
+                    <p class="text-title" style="text-align: center; margin-bottom: 4px">OUTPUT</p>
+
+                    <div class="flex-column flex-center" style="gap: 12px; padding: 8px 0">
+                        <div class="node-image"><span>tText</span></div>
+                        <button class="btn" id="nodeCopy" style="width: 76px">Copy</button>
+                    </div>
+
+                    <div class="hint" style="margin-top: 8px">
+                        <p class="hint-title">Where to paste in Fusion</p>
+                        <p class="hint-text">In the Fusion Node Graph, paste the copied node.</p>
+                    </div>
+                </div>
+
+                <!-- LOAD FONTS OVERLAY (hidden for now, remove "hidden" to preview it) -->
+                <div class="flex-column flex-full-center" id="loadOverlay" style="position: absolute; inset: 0; gap: 8px; padding: 20px; text-align: center; background-color: rgba(27, 28, 31, 0.75); backdrop-filter: blur(4px);">
+                    <p style="font-size: 18px; font-weight: 600; line-height: 24px;">Start with your fonts</p>
+                    <p id="loadMessage" style="color: var(--text-muted); margin-bottom: 8px;">Load your local fonts to start creating your custom Fusion Text node.</p>
+                    <button class="btn" id="loadButton" style="height: 30px; padding: 0 20px;">Load fonts</button>
+                </div>
+
             </div>
-
-            <!-- OUTPUT -->
-
         </div>
     </div>
 
 
 
-    
+
     <!-- ============= -->
     <!-- 🧰 SCRIPTS 🧰 -->
     <!-- ============= -->
-     
+
     <script>
         const $ = selector => document.querySelector(selector);
+        let availableFonts = [];
+        
+        // ===== LOAD FONTS OVERLAY =====
+        const loadOverlay = $('#loadOverlay');
+        const loadButton = $('#loadButton');
+        const loadMessage = $('#loadMessage');
+
+
+        function showLoadError(message) {
+            loadMessage.textContent = message;
+        }
+        loadButton.addEventListener('click', async () => {
+            // Only Chromium browsers (Chrome, Edge) can read local fonts
+            if (!('queryLocalFonts' in window)) {
+                showLoadError("This browser can't read local fonts. Open the page in Chrome or Edge on desktop.");
+                return;
+            }
+            try {
+                loadButton.disabled = true;
+                loadButton.textContent = 'Loading…';
+                availableFonts = await window.queryLocalFonts();
+                if (availableFonts.length === 0) throw new Error('No fonts found');
+                // Fonts are loaded: remove the overlay (and its blur)
+                loadOverlay.classList.add('hidden');
+
+                fillFamilies()
+            }
+            catch (error) {
+                const denied = error.name === 'NotAllowedError' || error.name === 'SecurityError';
+                showLoadError(denied
+                    ? 'Permission denied. Allow font access in your browser, then try again.'
+                    : 'No fonts found. Check your browser permissions, then try again.');
+            }
+            finally {
+                loadButton.disabled = false;
+                loadButton.textContent = 'Load fonts';
+            }
+        });
+
+        // ===== TABS =====
+        const tabs = {
+            expressions: { button: $('#tabExpressions'), panel: $('#panelExpressions') },
+            fullNode:    { button: $('#tabFullNode'),    panel: $('#panelFullNode') }
+        };
+
+        function selectTab(name) {
+            for (const key in tabs) {
+                const isSelected = (key === name);
+                tabs[key].button.classList.toggle('active', isSelected); // red underline + white text
+                tabs[key].panel.classList.toggle('hidden', !isSelected); // show only the selected panel
+            }
+        }
+
+        tabs.expressions.button.addEventListener('click', () => selectTab('expressions'));
+        tabs.fullNode.button.addEventListener('click', () => selectTab('fullNode'));
+
+        // ===== FONT SELECTS =====
+        const styleSelect = $('#styleSelect');
         const familySelect = $('#familySelect');
+
+        // Fill the family dropdown with every installed family (no duplicates, A to Z)
+        function fillFamilies() {
+            const families = [...new Set(availableFonts.map(font => font.family))];
+            families.sort((a, b) => a.localeCompare(b));
+
+            familySelect.innerHTML = '';
+            for (const family of families) {
+                familySelect.add(new Option(family, family));
+            }
+
+            // Inter is the default if the computer has it, otherwise the first family stays selected
+            if (families.includes('Inter')) {
+                familySelect.value = 'Inter';
+            }
+
+            fillStyles();
+        }
+
+        // Fill the style dropdown with the styles of the selected family
+        function fillStyles() {
+            const styles = availableFonts
+                .filter(font => font.family === familySelect.value)
+                .map(font => font.style);
+            const uniqueStyles = [...new Set(styles)].sort();
+
+            styleSelect.innerHTML = '';
+            for (const style of uniqueStyles) {
+                styleSelect.add(new Option(style, style));
+            }
+
+            // Regular is the default if the family has it
+            const regular = uniqueStyles.find(style => style.toLowerCase() === 'regular');
+            if (regular) {
+                styleSelect.value = regular;
+            }
+
+            loadSelectedFont();
+        }
+
+        familySelect.addEventListener('change', fillStyles);
+
+        // ===== SELECTED FONT =====
+        let selectedFont = null;
+        let fontRequest = 0; // protects against a slow font finishing after a newer choice
+
+        async function loadSelectedFont() {
+            const request = ++fontRequest;
+            const handle = availableFonts.find(font =>
+                font.family === familySelect.value && font.style === styleSelect.value);
+            if (!handle) return;
+            try {
+                const blob = await handle.blob();
+                const font = opentype.parse(await blob.arrayBuffer());
+                if (request !== fontRequest) return; // a newer choice was made meanwhile
+                selectedFont = {
+                    family: handle.family,
+                    style: handle.style,
+                    unitsPerEm: font.unitsPerEm,
+                    ascender: font.ascender,
+                    descender: font.descender,
+                    adjustL: font.charToGlyph('L').xMin,
+                };
+                renderOutputs();
+            }
+            catch (error) {
+                if (request !== fontRequest) return;
+                selectedFont = null;
+                for (const key in outputs) {
+                    outputs[key].field.textContent = "Can't read this font";
+                }
+            }
+        }
+
+        // ===== OUTPUTS =====
+        const sizeInput = $('#sizeInput');
+        const lineSpacingInput = $('#lineSpacingInput');
+        const trackingInput = $('#trackingInput');
+
+        // Each expression row: the field that shows it, and its Copy button
+        const outputs = {
+            size:        { field: $('#sizeOutput'),        button: $('#sizeCopy') },
+            lineSpacing: { field: $('#lineSpacingOutput'), button: $('#lineSpacingCopy') },
+            tracking:    { field: $('#trackingOutput'),    button: $('#trackingCopy') }
+        };
+
+        // Read a number input. Empty or invalid gives the fallback, and the min/max of the HTML are respected
+        function readNumber(input, fallback) {
+            let value = parseFloat(input.value);
+            if (isNaN(value)) value = fallback;
+            if (input.min !== '') value = Math.max(value, Number(input.min));
+            if (input.max !== '') value = Math.min(value, Number(input.max));
+            return value;
+        }
+
+        function getValues() {
+            return {
+                size:        readNumber(sizeInput, 50),
+                lineSpacing: readNumber(lineSpacingInput, 45),
+                tracking:    readNumber(trackingInput, 0)
+            };
+        }
+
+        // ===== FORMULAS =====
+        // font   : { family, style, unitsPerEm, ascender, descender }
+        // values : { size, lineSpacing, tracking }
+        const FORMULAS = {
+            size:        (font, values) => `: SizePx = ${values.size} ; return SizePx/(Width*${0.8*(font.unitsPerEm / (font.ascender - font.descender))})`,
+            lineSpacing: (font, values) => `: LineHeightPx = ${values.lineSpacing} ; return LineHeightPx/(Width*0.8)/Size`,
+            tracking:    (font, values) => `: CharacterSpacingPrct = ${values.tracking} ; return ((Size*(Width*${0.8*(font.unitsPerEm / (font.ascender - font.descender))})*CharacterSpacingPrct/100)/(Size*Width))+1`
+        };
+
+        // Write the 3 expressions in their fields
+        function renderOutputs() {
+            if (!selectedFont) return;
+            const values = getValues();
+            for (const key in outputs) {
+                outputs[key].field.textContent = FORMULAS[key](selectedFont, values);
+            }
+        }
+
+        // ===== COPY =====
+        async function copyText(text, button, field = null) {
+            const targets = field ? [button, field] : [button]; // what gets the green outline
+            let label = 'Copied';
+            try {
+                await navigator.clipboard.writeText(text);
+            }
+            catch (error) {
+                label = 'Error';
+            }
+            button.textContent = label;
+            if (label === 'Copied') {
+                targets.forEach(element => element.classList.add('copied'));
+            }
+            // Cancel the previous reset, so clicking quickly twice doesn't reset too early
+            clearTimeout(button.resetTimer);
+            button.resetTimer = setTimeout(() => {
+                button.textContent = 'Copy';
+                targets.forEach(element => element.classList.remove('copied'));
+            }, 1000);
+        }
+
+        // Clicking the Copy button OR the expression itself copies it
+        for (const key in outputs) {
+            const { field, button } = outputs[key];
+            button.addEventListener('click', () => copyText(field.textContent, button, field));
+            field.addEventListener('click', () => copyText(field.textContent, button, field));
+        }
+
+        styleSelect.addEventListener('change', loadSelectedFont);
+        [sizeInput, lineSpacingInput, trackingInput].forEach(input => input.addEventListener('input', renderOutputs));
+
+        // ===== FULL NODE =====
+        const nodeCopyButton = $('#nodeCopy');
+        let nodeTemplate = null; // the raw text of tText_base.lua
+
+        async function loadNodeTemplate() {
+            try {
+                const response = await fetch("https://raw.githubusercontent.com/TheoKVA/fusion-pixel-text-node/main/src/tText_base.lua");
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                nodeTemplate = await response.text();
+            }
+            catch (error) {
+                nodeTemplate = null;
+                console.error("Can't load src/tText_base.lua:", error);
+            }
+        }
+        loadNodeTemplate();
+
+        // Everything the template can use as ${name}
+        function getTokens() {
+            const values = getValues();
+            const font = selectedFont;
+            return {
+                fontFamily: `${font.family}`,
+                fontStyle: `${font.style}`,
+                size: `SizePx/(Width*${0.8*(font.unitsPerEm / (font.ascender - font.descender))})`,
+                lineSpacing: `LineSpacingPx/(Width*0.8)/Size`,
+                tracking: `((Size*(Width*${0.8*(font.unitsPerEm / (font.ascender - font.descender))})*CharacterSpacingPrct/100)/(Size*Width))+1`,
+                ascender: `Size*${0.8*(font.ascender / (font.ascender - font.descender))}`,
+                descender: `Size*${0.8*(font.descender / (font.ascender - font.descender))}`,
+                adjustL: `Size*-${0.8*(font.adjustL / (font.ascender - font.descender))}`,
+                adjustVertical: `Size*${0.8*((upm + font.descender) / (font.ascender - font.descender))}`,
+            };
+        }
+
+        // Escape quotes and backslashes so a value can't break a Lua string
+        function luaEscape(text) {
+            return String(text).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+        }
+
+        // Replace every ${name} of the template with its value
+        function buildNodeString() {
+            const tokens = getTokens();
+
+            return nodeTemplate.replace(/\$\{(\w+)\}/g, (match, name) => {
+                if (!(name in tokens)) {
+                    console.warn(`Unknown placeholder in the template: ${match}`);
+                    return match; // left as is, so it's easy to spot in the pasted node
+                }
+                return luaEscape(tokens[name]);
+            });
+        }
+
+        nodeCopyButton.addEventListener('click', () => {
+            // Template didn't load, or no font is selected yet
+            if (!nodeTemplate || !selectedFont) {
+                nodeCopyButton.textContent = 'Error';
+                setTimeout(() => nodeCopyButton.textContent = 'Copy', 1000);
+                return;
+            }
+            copyText(buildNodeString(), nodeCopyButton);
+        });
+
     </script>
 </body>
 </html>

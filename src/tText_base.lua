@@ -17,22 +17,22 @@
 				ImageNest = Input { Value = 0, },
 				-- Default values
 				StyledText = Input { Value = "Lorem ipsum\ndolor sit amet", },
-				Font = Input { Value = "RTS Neue", },
-				Style = Input { Value = "Regular", },
+				Font = Input { Value = "${fontFamily}", },
+				Style = Input { Value = "${fontStyle}", },
 				-- Default Alignements Values
 				VerticalJustificationNew = Input { Value = 3, },
 				HorizontalJustificationNew = Input { Value = 3, },
 				VerticalTopCenterBottom = Input { Value = 1, },
 				HorizontalLeftCenterRight = Input { Value = -1, },
 				-- New Sizes
-				Size = Input { Expression = "SizePx/(Width*0.7801904761904762)" },
-				LineSpacing = Input { Expression = "LineSpacingPx/(Width*0.8)/Size", },
-				CharacterSpacing = Input { Expression = "((Size*(Width*0.7801904761904762)*CharacterSpacingPrct/100)/(Size*Width))+1", },
+				Size = Input { Expression = "${size}" },
+				LineSpacing = Input { Expression = "${lineSpacing}", },
+				CharacterSpacing = Input { Expression = "${tracking}", },
 				-- ADJUSTMENT
-				TextboxAscender = Input { Expression = "Size*0.6594285714285715" },
-				TextboxDescender = Input { Expression = "Size*-0.14057142857142857" },
-				CharacterAdjustL = Input { Expression = "Size*-0.0700952380952381" },
-				CharacterAdjustVertical = Input { Expression = "Size*0.6396190476190476" },
+				TextboxAscender = Input { Expression = "${ascender}" },
+				TextboxDescender = Input { Expression = "${descender}" },
+				CharacterAdjustL = Input { Expression = "${adjustL}" },
+				CharacterAdjustVertical = Input { Expression = "${adjustVertical}" },
 				-- ALIGNEMENT
 				VerticalTopCenterBottom = Input { Expression = "iif(AnchorPointAjustmentVerticalInput == 2, -1, iif(AnchorPointAjustmentVerticalInput == 1, 0, 1))",},
 				HorizontalLeftCenterRight = Input { Expression = "iif(AnchorPointAjustmentLateralInput == 0, -1, iif(AnchorPointAjustmentLateralInput == 1, 0, 1))",},
