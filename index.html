@@ -7,12 +7,65 @@
 
     <style>
 
+        *, *:before, *:after {
+            box-sizing: inherit;
+            margin: 0px;
+        }
+    
+        /* GUIDE TO FLEX : https://css-tricks.com/snippets/css/a-guide-to-flexbox/ */
+        .flex-row {
+            display: flex;
+            flex-direction: row ;
+            align-items: stretch;
+        }
+        .flex-column {
+            display: flex;
+            flex-direction: column ;
+            align-items: stretch;
+        }
+        .flex {
+            display: flex;
+            align-items: stretch;
+        }
+        .flex-center {
+            align-items: center;
+            justify-content: center;
+        }
+    
+        .hidden {
+            display: none !important;
+        }
+
+        /* PATTERN BACKGROUND */
+        body {
+            background-size: 60px 40px;
+            background-image:
+                linear-gradient(to right, #191919 1px, transparent 1px),
+                linear-gradient(to bottom, #191919 1px, transparent 1px);
+            background-color: #2F3035;
+        }
+
     </style>
 </head>
 <body>
-    <p>Lorem ipsum</p>
+    
+    <!-- ========== -->
+    <!-- 💪 BODY 💪 -->
+    <!-- ========== -->
+
+
+
+
+
+
+    
+    <!-- ============= -->
+    <!-- 🧰 SCRIPTS 🧰 -->
+    <!-- ============= -->
+     
     <script>
-        
+        const $ = selector => document.querySelector(selector);
+        const familySelect = $('#familySelect');
     </script>
 </body>
 </html>
