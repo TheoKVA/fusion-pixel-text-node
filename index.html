@@ -491,7 +491,6 @@
 
                 <hr>
 
-
                 <style>
                     #loadOverlay,
                     #mobileLoadOverlay {
@@ -691,7 +690,7 @@
                     unitsPerEm: font.unitsPerEm,
                     ascender: font.ascender,
                     descender: font.descender,
-                    adjustL: font.charToGlyph('L').xMin,
+                    adjustL: font.charToGlyph('L').getBoundingBox().x1,
                 };
                 renderOutputs();
             }
