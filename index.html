@@ -74,7 +74,8 @@
             --bg: #28282E;      /* MAIN background */
             --bg-dark: #1B1C1F;   /* DARK background */
             --text: #f0f0f0;    /* main text color */
-            --text-muted: #B8BAC3; /* muted text color */
+            --text-muted: #bfc1c7; /* muted text color */
+            --text-muted-bis: #d9cbc9; /* muted text color for hint box */
             --border: black;
             --highlight: #E64B3D;
             --success: #2ea043;
@@ -232,13 +233,10 @@
             background-color: #322625;
             border: 1px solid #563431;
             border-radius: 3px;
+            color: var(--text-muted-bis);
         }
         .hint-title {
-            color: var(--text);
             font-weight: 600;
-        }
-        .hint-text {
-            color: var(--text-muted);
         }
 
         /* NODE PICTURE : the image is set in the IMAGES block, at the very end of the <head> */
@@ -356,7 +354,7 @@
             <!-- DIVIDER -->
             <hr>
 
-            <!-- APP (everything under the header, the overlay covers this part only) -->
+            <!-- APP (everything under the header) -->
             <div class="flex-fill flex-column" style="position: relative">
 
                 <!-- INPUT -->
@@ -477,8 +475,8 @@
                 <hr>
 
 
-                <!-- LOAD FONTS OVERLAY (hidden for now, remove "hidden" to preview it) -->
-                <div class="flex-column flex-full-center" id="loadOverlay" style="position: absolute; inset: 0; gap: 8px; padding: 20px; text-align: center; background-color: rgba(27, 28, 31, 0.75); backdrop-filter: blur(4px);">
+                <!-- LOAD FONTS OVERLAY -->
+                <div class="flex-column flex-full-center" id="loadOverlay" style="position: absolute; inset: 0; gap: 8px; padding: 20px; text-align: center; background-color: rgb(45 40 40 / 60%);; backdrop-filter: blur(4px);">
                     <p style="font-size: 18px; font-weight: 600; line-height: 24px;">Start with your fonts</p>
                     <p id="loadMessage" style="color: var(--text-muted); margin-bottom: 8px;">Load your local fonts to start creating your custom Fusion Text node.</p>
                     <button class="btn" id="loadButton" style="height: 30px; padding: 0 20px;">Load fonts</button>
