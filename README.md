@@ -16,7 +16,7 @@ Set your desired text size in pixels, select your font, and generate the express
 
 Want to know what's happening under the hood? I wrote an article explaining how font sizing works, what makes Fusion different, and how I figured out the scaling logic behind it.
 
-**[Read the full story on Medium →]()**
+**[Read the full story on Medium →](https://medium.com/@TheoKVA/cracking-the-mystery-of-font-sizes-in-davinci-resolve-fusion-5578d09c97cf)**
 
 ## Features
 
