@@ -15,6 +15,7 @@
 				Softness1 = Input { Value = 0, },
 				Position1 = Input { Value = 0, },
 				ImageNest = Input { Value = 0, },
+				Layout = Input { Value = 0, },
 				-- Default values
 				StyledText = Input { Value = "Lorem ipsum\ndolor sit amet", },
 				Font = Input { Value = "${fontFamily}", },
@@ -40,73 +41,7 @@
 				Further1 = Input { Expression = "iif(LayoutType == 1, 1, 0)", },
 				LayoutWidth = Input { Expression = "TextBoxWidthPx/Width" },
 				LayoutHeight = Input { Expression = "TextBoxHeightPx/Height" },
-				CharacterOffset = Input { Expression = [=[:
-						local base = Point(0,0)
-
-						-- if TEXT BOX
-						if LayoutType == 1 then
-							local TextBoxX = 0
-							local TextBoxY = 0
-							-- LEFT
-							if HorizontalLeftCenterRight == -1 then
-								TextBoxX = LayoutWidth/2
-							end
-							-- CENTER
-							if HorizontalLeftCenterRight == 0 then
-								TextBoxX = 0
-							end
-							-- RIGHT
-							if HorizontalLeftCenterRight == 1 then
-								TextBoxX = -LayoutWidth/2
-							end
-							-- TOP
-							if VerticalTopCenterBottom == -1 then
-								TextBoxY = - TextBoxHeightPx / Width / 2
-							end
-							-- CENTER
-							if VerticalTopCenterBottom == 0 then
-								TextBoxY = 0
-							end
-							-- BOTTOM
-							if VerticalTopCenterBottom == 1 then
-								TextBoxY = TextBoxHeightPx / Width / 2
-							end
-							base = Point(TextBoxX, TextBoxY)
-						end
-
-						-- if LEFT && anchor point "L"
-						local adjustL = Point(0,0)
-						if HorizontalLeftCenterRight == -1 and AnchorPointAjustmentHorizontalInput == 1 then
-							adjustL = Point(CharacterAdjustL, 0)
-						end
-
-						-- if TOP
-						local adjustVerti = Point(0,0)
-						if VerticalTopCenterBottom == -1 then
-							if LayoutType == 1 then
-								adjustVerti = Point(0, TextboxAscender)
-							else
-								adjustVerti = Point(0, CharacterAdjustVertical)
-							end
-						end
-
-						-- if BOTTOM and TEXTBOX
-						if VerticalTopCenterBottom == 1 and LayoutType == 1 then
-							adjustVerti = Point(0, TextboxDescender)
-						end
-
-						-- if CENTER (vertical)
-						if VerticalTopCenterBottom == 0 then
-							if LayoutType == 1 then
-								adjustVerti = Point(0, TextboxAscender/4)
-							else
-								adjustVerti = Point(0, CharacterAdjustVertical/4)
-							end
-						end
-						
-						return base + adjustL + adjustVerti
-					]=]
-				},
+				CharacterOffset = Input { Expression = "Point(OffsetX, OffsetY)" },
 			},
 			ViewInfo = OperatorInfo { },
 			UserControls = ordered() {
@@ -197,7 +132,7 @@
 					LINKS_Name = "Anchor Point",
 					LINKID_DataType = "Number",
 					INPID_InputControl = "MultiButtonControl",
-					INP_Default = 1,
+					INP_Default = 0,
 					INP_Integer = true,
 					INP_MinScale = 0,
 					INP_MaxScale = 100,
@@ -211,6 +146,7 @@
 					MBTNC_ShowName = false,
 					MBTNC_StretchToFit = false,
 					INP_External = false,
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
 					ICS_ControlPage = "Text"
 				},
 				AnchorPointAjustmentVerticalInput = {
@@ -232,6 +168,7 @@
 					MBTNC_ShowName = false,
 					MBTNC_StretchToFit = false,
 					INP_External = false,
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
 					ICS_ControlPage = "Text"
 				},
 				AnchorPointAjustmentLateralInput = {
@@ -253,6 +190,7 @@
 					MBTNC_ShowName = false,
 					MBTNC_StretchToFit = false,
 					INP_External = false,
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
 					ICS_ControlPage = "Text"
 				},
 				Empty_1 = { LINKS_Name = "", LINKID_DataType = "Number", LBLC_DropDownButton = false, INPID_InputControl = "LabelControl", INP_Passive = true, INP_External = false, ICS_ControlPage = "Text",},
@@ -275,6 +213,7 @@
 				Height  = {
 					ICS_ControlPage = "Text",
 				},
+
                 -- ================
 				-- == LAYOUT TAB ==
                 -- ================
@@ -291,7 +230,37 @@
 					INP_Passive = true
 				},
 				LayoutWidth = { ICS_ControlPage = "Layout", },
-				LayoutHeight = { ICS_ControlPage = "Layout", },
+				LayoutHeight = { ICS_ControlPage = "Layout", },Empty_2 = { LINKS_Name = "", LINKID_DataType = "Number", LBLC_DropDownButton = false, INPID_InputControl = "LabelControl", INP_Passive = true, INP_External = false, ICS_ControlPage = "Layout",},
+				title_textBox_1 = {
+					LINKS_Name = "STYLE",
+					LINKID_DataType = "Number",
+					LBLC_DropDownButton = false,
+					INPID_InputControl = "LabelControl",
+					INP_External = false,
+					INP_Passive = true,
+					ICS_ControlPage = "Layout",
+				},
+				LayoutType = {
+					LINKS_Name = "Layout Type",
+					LINKID_DataType = "Number",
+					INPID_InputControl = "MultiButtonControl",
+					INP_Integer = false,
+					INP_MinScale = 0,
+					INP_MaxScale = 1,
+					INP_MinAllowed = -1000000,
+					INP_MaxAllowed = 1000000,
+					INP_SplineType = "Default",
+					{ MBTNC_AddButton = "Point" },
+					{ MBTNC_AddButton = "Text Box" },
+					{ MBTNC_AddButton = "Circle" },
+					{ MBTNC_AddButton = "Path" },
+					MBTNC_ShowBasicButton = false,
+					MBTNC_ShowToolTip = false,
+					MBTNC_ShowName = false,
+					MBTNC_StretchToFit = true,
+					ICS_ControlPage = "Layout",
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
+				},
 				Further1 = {
 					LINKS_Name = "Further1",
 					LINKID_DataType = "Number",
@@ -323,6 +292,7 @@
 					INP_MinAllowed = 0,
 					INP_MaxAllowed = 1000000,
 					INP_SplineType = "Default",
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
 					ICS_ControlPage = "Layout"
 				},
 				TextBoxHeightPx = {
@@ -338,11 +308,16 @@
 					INP_SplineType = "Default",
 					ICS_ControlPage = "Layout"
 				},
+				Wrap  = {
+					ICS_ControlPage = "Layout",
+				},
+				Clip  = {
+					ICS_ControlPage = "Layout",
+				},
 
                 -- ===================
 				-- == TRANSFORM TAB ==
                 -- ===================
-				
 				TextboxAscender = {
 					LINKS_Name = "Textbox Ascender",
 					LINKID_DataType = "Number",
@@ -370,6 +345,114 @@
 					INPID_InputControl = "SliderControl",
 					INP_Default = 0,
 					ICS_ControlPage = "Transform"
+				},
+				OffsetX = {
+					LINKS_Name = "OffsetX (auto)",
+					LINKID_DataType = "Number",
+					INPID_InputControl = "SliderControl",
+					INP_Default = 0,
+					ICS_ControlPage = "Transform"
+				},
+				OffsetY = {
+					LINKS_Name = "OffsetY (auto)",
+					LINKID_DataType = "Number",
+					INPID_InputControl = "SliderControl",
+					INP_Default = 0,
+					ICS_ControlPage = "Transform"
+				},
+				-- FUNCTION
+				-- ----------------
+				Refresh = {
+					LINKS_Name = "Refresh (auto)",
+					LINKID_DataType = "Number",
+					INPID_InputControl = "SliderControl",
+					INP_Default = 0,
+					INP_Integer = true,
+					ICS_ControlPage = "Transform",
+					-- INP_Visible = false,
+					INPS_ExecuteOnChange = [=[
+						local base = Point(0,0)
+						local LayoutType = tool:GetInput("LayoutType")
+						local HorizontalLeftCenterRight = tool:GetInput("HorizontalLeftCenterRight")
+						local LayoutWidth = tool:GetInput("LayoutWidth")
+						local TextBoxHeightPx = tool:GetInput("TextBoxHeightPx")
+						local VerticalTopCenterBottom = tool:GetInput("VerticalTopCenterBottom")
+						local Width = tool:GetInput("Width")
+						local AnchorPointAjustmentHorizontalInput = tool:GetInput("AnchorPointAjustmentHorizontalInput")
+						local CharacterAdjustL = tool:GetInput("CharacterAdjustL")
+						local TextboxAscender = tool:GetInput("TextboxAscender")
+						local TextboxDescender = tool:GetInput("TextboxDescender")
+						local CharacterAdjustVertical = tool:GetInput("CharacterAdjustVertical")
+
+						-- if TEXT BOX
+						if LayoutType == 1 then
+							local TextBoxX = 0
+							local TextBoxY = 0
+							-- LEFT
+							if HorizontalLeftCenterRight == -1 then
+								TextBoxX = LayoutWidth/2
+							end
+							-- CENTER
+							if HorizontalLeftCenterRight == 0 then
+								TextBoxX = 0
+							end
+							-- RIGHT
+							if HorizontalLeftCenterRight == 1 then
+								TextBoxX = -LayoutWidth/2
+							end
+							-- TOP
+							if VerticalTopCenterBottom == -1 then
+								TextBoxY = - TextBoxHeightPx / Width / 2
+							end
+							-- CENTER
+							if VerticalTopCenterBottom == 0 then
+								TextBoxY = 0
+							end
+							-- BOTTOM
+							if VerticalTopCenterBottom == 1 then
+								TextBoxY = TextBoxHeightPx / Width / 2
+							end
+							base = Point(TextBoxX, TextBoxY)
+						end
+
+						-- if LEFT && anchor point "L"
+						local adjustL = Point(0,0)
+						if HorizontalLeftCenterRight == -1 and AnchorPointAjustmentHorizontalInput == 1 then
+							adjustL = Point(CharacterAdjustL, 0)
+						end
+
+						-- if TOP
+						local adjustVerti = Point(0,0)
+						if VerticalTopCenterBottom == -1 then
+							if LayoutType == 1 then
+								adjustVerti = Point(0, TextboxAscender)
+							else
+								adjustVerti = Point(0, CharacterAdjustVertical)
+							end
+						end
+
+						-- if BOTTOM and TEXTBOX
+						if VerticalTopCenterBottom == 1 and LayoutType == 1 then
+							adjustVerti = Point(0, TextboxDescender)
+						end
+
+						-- if CENTER (vertical)
+						if VerticalTopCenterBottom == 0 then
+							if LayoutType == 1 then
+								adjustVerti = Point(0, TextboxAscender/4)
+							else
+								adjustVerti = Point(0, CharacterAdjustVertical/4)
+							end
+						end
+
+						-- print("base:", base.X, base.Y)
+						-- print("adjustL:", adjustL.X, adjustL.Y)
+						-- print("adjustVerti:", adjustVerti.X, adjustVerti.Y)
+						local total = base + adjustL + adjustVerti
+						-- print("total:", total.X, total.Y)
+						tool:SetInput("OffsetX", total.X)
+						tool:SetInput("OffsetY", total.Y)
+					]=], 
 				},
 				
                 -- =================

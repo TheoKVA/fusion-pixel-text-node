@@ -812,6 +812,9 @@
                 descender: `Size*${0.8*(font.descender / (font.ascender - font.descender))}`,
                 adjustL: `Size*-${0.8*(font.adjustL / (font.ascender - font.descender))}`,
                 adjustVertical: `Size*${0.8*((font.unitsPerEm + font.descender) / (font.ascender - font.descender))}`,
+                sizePx: values.size,
+                lineSpacingPx: values.lineSpacing,
+                characterSpacingPrct: values.tracking,
             };
         }
 
