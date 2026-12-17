@@ -6,9 +6,9 @@ A simple web-based typography tool for DaVinci Resolve's Fusion.
 
 If you know this struggle, you're in the right place.
 
-Getting font sizes to match your original design in Fusion can be surprisingly frustrating. This tool takes care of the math for you.
+Getting font sizes to match your original design in Fusion can be surprisingly frustrating. 
 
-Set your desired text size in pixels, select your font, and generate the expressions needed to reproduce it accurately in Fusion. No more guessing, no more manually calculating font metrics.
+If you want to deal with fonts in pixels, this tool takes care of the math for you. Set your desired text size in pixels, select your font, and generate the expressions needed to reproduce it accurately in Fusion. No more guessing, no more manually calculating font metrics.
 
 **[Launch the Web App →](https://theokva.github.io/fusion-pixel-text-node/)**
 
