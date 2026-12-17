@@ -100,6 +100,7 @@
 					INP_MinAllowed = 0,
 					INP_MaxAllowed = 1000000,
 					INP_SplineType = "Default",
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
 					ICS_ControlPage = "Text"
 				},
 				LineSpacingPx = {
@@ -113,6 +114,7 @@
 					INP_MinAllowed = 0,
 					INP_MaxAllowed = 1000000,
 					INP_SplineType = "Default",
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
 					ICS_ControlPage = "Text"
 				},
 				CharacterSpacingPrct = {
@@ -126,6 +128,7 @@
 					INP_MinAllowed = -1000000,
 					INP_MaxAllowed = 1000000,
 					INP_SplineType = "Default",
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
 					ICS_ControlPage = "Text"
 				},
 				AnchorPointAjustmentHorizontalInput = {
@@ -208,9 +211,11 @@
 					ICS_ControlPage = "Text",
 				},
 				Width  = {
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
 					ICS_ControlPage = "Text",
 				},
 				Height  = {
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
 					ICS_ControlPage = "Text",
 				},
 
@@ -229,8 +234,15 @@
 					INP_External = false,
 					INP_Passive = true
 				},
-				LayoutWidth = { ICS_ControlPage = "Layout", },
-				LayoutHeight = { ICS_ControlPage = "Layout", },Empty_2 = { LINKS_Name = "", LINKID_DataType = "Number", LBLC_DropDownButton = false, INPID_InputControl = "LabelControl", INP_Passive = true, INP_External = false, ICS_ControlPage = "Layout",},
+				LayoutWidth = { 
+					ICS_ControlPage = "Layout",
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
+				},
+				LayoutHeight = { 
+					ICS_ControlPage = "Layout",
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
+				},
+				Empty_2 = { LINKS_Name = "", LINKID_DataType = "Number", LBLC_DropDownButton = false, INPID_InputControl = "LabelControl", INP_Passive = true, INP_External = false, ICS_ControlPage = "Layout",},
 				title_textBox_1 = {
 					LINKS_Name = "STYLE",
 					LINKID_DataType = "Number",
@@ -306,6 +318,7 @@
 					INP_MinAllowed = 0,
 					INP_MaxAllowed = 1000000,
 					INP_SplineType = "Default",
+					INPS_ExecuteOnChange = [[ tool:SetInput("Refresh", tool:GetInput("Refresh") == 0 and 1 or 0) ]],
 					ICS_ControlPage = "Layout"
 				},
 				Wrap  = {
